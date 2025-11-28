@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/lastlabdb}
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+jwt:
+  secret: ${JWT_SECRET:Xf2M7QH4C6YpN9xB1vS8tR4eW3kU0zPbLdQhV6mA2cE=}
+  exp-ms: ${JWT_EXP_MS:86400000}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    com.example.lastlab: DEBUG
+
