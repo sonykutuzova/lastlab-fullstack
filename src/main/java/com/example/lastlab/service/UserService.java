@@ -8,15 +8,12 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-/**
- * Сервис работы с пользователями.
- * Методы createUser, findByUsername, checkPassword подходят под AuthController.
- */
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
-    private UserRepository userRepository;
-    private PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public User createUser(String username, String rawPassword) {
         User user = new User();

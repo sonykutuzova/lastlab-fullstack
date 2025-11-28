@@ -22,11 +22,20 @@ import java.util.Optional;
 
 @Component
 @Slf4j
+@AllArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
 
-    private JwtUtil jwtUtil;
-    private UserRepository userRepository;
-
+    private final JwtUtil jwtUtil;
+    private final UserRepository userRepository;
+    //@Component
+    //public class JwtFilter extends OncePerRequestFilter {
+    //
+    //    @Autowired
+    //    private JwtUtil jwtUtil;
+    //
+    //    @Autowired
+    //    private UserRepository userRepository;
+    //}
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,

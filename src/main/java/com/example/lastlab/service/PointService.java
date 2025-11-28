@@ -13,10 +13,11 @@ import java.util.List;
 
 
 @Service
+@RequiredArgsConstructor
 @Slf4j
 public class PointService {
 
-    private PointRepository pointRepository;
+    private final PointRepository pointRepository;
 
     public Point submitPoint(User user, Double x, Double y, Double r) {
         long start = System.nanoTime();
