@@ -1,0 +1,20 @@
+.graph-container {
+  display: flex;
+  padding: 10px;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: 2px dashed #f9a8d4;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  justify-content: center;
+}
+
+.graph-container:hover {
+  border-color: #ec4899;
+  box-shadow: 0 5px 20px rgba(244, 114, 182, 0.2);
+}
+
+.graph-canvas {
+  display: block;
+  cursor: crosshair;
+}
