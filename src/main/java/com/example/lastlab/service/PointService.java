@@ -38,11 +38,22 @@ public class PointService {
     //все точки для пользователя
     public List<Point> listForUser(User user) {
         //return user.getPoints();
-        return pointRepository.findAllByUser(user);
+        return pointRepository.findAllByUserOrderBySubmitTimeDesc(user);
 
     }
 
+
+
     private boolean isInsideArea(Double x, Double y, Double r) {
-        return x*x + y*y <= r*r;
+        if (x >= 0 && x <= r / 2 && y >= 0 && y <= r) {
+            return true;
+        }
+        if (x <= 0 && x >= -r/2 && y >= 0 && y <= r && y <= 2 * (x + r/2)) {
+            return true;
+        }
+        if (x >= 0 && y <= 0 && (x*x + y*y <= (r/2)*(r/2))) {
+            return true;
+        }
+        return false;
     }
 }

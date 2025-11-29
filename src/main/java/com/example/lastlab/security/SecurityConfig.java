@@ -64,6 +64,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
 
 @Configuration
 @AllArgsConstructor
@@ -76,7 +77,14 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable());
 
         http.sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-
+        http.cors(cors -> cors.configurationSource(request -> {
+            CorsConfiguration config = new CorsConfiguration();
+            config.setAllowCredentials(true);
+            config.addAllowedOrigin("http://localhost:5173");
+            config.addAllowedHeader("*");
+            config.addAllowedMethod("*");
+            return config;
+        }));
         http.authorizeHttpRequests(auth -> auth
                 // явно разрешаем регистрироваться
                 .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()

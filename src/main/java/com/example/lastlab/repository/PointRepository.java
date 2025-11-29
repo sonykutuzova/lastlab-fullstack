@@ -8,5 +8,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 public interface PointRepository extends JpaRepository<Point, Long> {
-    List<Point> findAllByUser(User user);
+    List<Point> findAllByUserOrderBySubmitTimeDesc(User user);
+
 }
