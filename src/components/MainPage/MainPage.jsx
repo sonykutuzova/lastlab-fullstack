@@ -52,10 +52,22 @@ const MainPage = () => {
     setModalMessage(message);
     setModalVisible(true);
   }
+
   const loadPoints = async () => {
-    const result = await fetchPoints();
-    dispatch(setPoints(result));
+    try {
+      const result = await fetchPoints()
+      dispatch(setPoints(result || []))
+    } catch (err) {
+      if (err.status === 401) {
+        handleLogout()
+        return
+      }
+      setModalMessage('Токен невалиден')
+      setModalVisible(true)
+    }
   }
+
+
   const handleXChange = (value) => {
     const x = parseFloat(value)
     if (x >= -5 && x <= 3) {
@@ -71,18 +83,39 @@ const MainPage = () => {
   const handleRChange = (value) => {
     dispatch(setCurrentPoint({ r: parseFloat(value) }))
   }
+
+
   const handleCheckPoint = async () => {
-    const { x, y, r } = currentPoint;
-    const created = await submitPoint(Number(x), Number(y), Number(r));
-    await loadPoints();
+    const { x, y, r } = currentPoint
+    try {
+      await submitPoint(Number(x), Number(y), Number(r))
+      await loadPoints()
+    } catch (err) {
+      if (err.status === 401) {
+        handleLogout()
+        return
+      }
+      setModalMessage('Токен невалиден')
+      setModalVisible(true)
+    }
   }
   const handleGraphClick = async (rawX, rawY) => {
     const nx = Number(rawX.toFixed(2))
     const ny = Number(rawY.toFixed(2))
     const nr = Number(currentPoint.r)
     dispatch(setCurrentPoint({ x: nx, y: ny }))
-    await submitPoint(nx, ny, nr)
-    await loadPoints()
+
+    try {
+      await submitPoint(nx, ny, nr)
+      await loadPoints()
+    } catch (err) {
+      if (err.status === 401) {
+        handleLogout()
+        return
+      }
+      setModalMessage(err.message || 'Ошибка при отправке точки')
+      setModalVisible(true)
+    }
   }
   const handleLogout = () => {
     dispatch(logout())
