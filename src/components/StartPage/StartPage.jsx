@@ -44,7 +44,6 @@ const StartPage = () => {
 
       localStorage.setItem('jwt', result.token)
       dispatch(loginSuccess({
-        user: { username },
         token: result.token
       }))
 
