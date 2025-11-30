@@ -21,11 +21,9 @@ const pointsSlice = createSlice({
     setPoints: (state, action) => {
       state.points = action.payload
     },
-    setLoading: (state, action) => {
-      state.loading = action.payload
-    },
+
   },
 })
 
-export const { setCurrentPoint, addPoint, setPoints, setLoading } = pointsSlice.actions
+export const { setCurrentPoint, addPoint, setPoints } = pointsSlice.actions
 export default pointsSlice.reducer

@@ -11,8 +11,6 @@ function App() {
   const { isAuthenticated } = useSelector(state => state.auth)
 
   useEffect(() => {
-    // Берём token из localStorage. Если он есть — считаем, что пользователь "вошёл".
-    // валидацию делает сервер при запросах.
     const token = localStorage.getItem('jwt')
     if (!token) {
       dispatch(setAuthFromStorage({ token: null }))

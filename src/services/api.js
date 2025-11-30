@@ -7,7 +7,6 @@ function authHeader() {
 
 
 async function handleResponse(res) {
-  // глобальная обработка ответов если 401 — создаём ошибку с полем status
   if (res.status === 401) {
     const text = await res.text().catch(() => '')
     const err = new Error(text || 'Unauthorized')
