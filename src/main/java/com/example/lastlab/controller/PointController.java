@@ -7,6 +7,7 @@ import com.example.lastlab.service.PointService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -17,9 +18,9 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/points")
 @SecurityRequirement(name = "bearerAuth")
-@AllArgsConstructor
 public class PointController {
-    private final PointService pointService;
+    @Autowired
+    private PointService pointService;
 
     @PostMapping
     public ResponseEntity<?> submitPoint(

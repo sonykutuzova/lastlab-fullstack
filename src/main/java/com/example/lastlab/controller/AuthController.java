@@ -7,16 +7,18 @@ import com.example.lastlab.security.JwtUtil;
 import com.example.lastlab.service.UserService;
 import jakarta.validation.Valid;
 import lombok.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@AllArgsConstructor
 public class AuthController {
+    @Autowired
+    private UserService userService;
 
-    private final UserService userService;
-    private final JwtUtil jwtUtil;
+    @Autowired
+    private JwtUtil jwtUtil;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody AuthRequest req) {

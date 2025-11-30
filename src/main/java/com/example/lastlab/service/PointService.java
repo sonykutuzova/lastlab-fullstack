@@ -5,6 +5,7 @@ import com.example.lastlab.model.User;
 import com.example.lastlab.repository.PointRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
@@ -13,11 +14,11 @@ import java.util.List;
 
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
 public class PointService {
 
-    private final PointRepository pointRepository;
+    @Autowired
+    private PointRepository pointRepository;
 
     public Point submitPoint(User user, Double x, Double y, Double r) {
         long start = System.nanoTime();
