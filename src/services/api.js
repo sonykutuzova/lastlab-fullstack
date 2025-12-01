@@ -47,8 +47,6 @@ export async function fetchPoints() {
   return handleResponse(res)
 }
 
-
-
 export async function submitPoint(x, y, r) {
   const body = { x: Number(x), y: Number(y), r: Number(r) }
   const res = await fetch(`${API_BASE}/points`, {

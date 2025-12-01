@@ -21,7 +21,6 @@ const pointsSlice = createSlice({
     setPoints: (state, action) => {
       state.points = action.payload
     },
-
   },
 })
 

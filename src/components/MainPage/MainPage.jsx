@@ -26,9 +26,6 @@ const ErrorModal = ({ message, visible, onClose }) => {
         <div className="error-modal-body">
           <p>{message}</p>
         </div>
-        <div className="error-modal-footer">
-          <button className="btn" onClick={onClose}>Закрыть</button>
-        </div>
       </div>
     </div>
   );
@@ -38,15 +35,16 @@ const ErrorModal = ({ message, visible, onClose }) => {
 
 const MainPage = () => {
   const dispatch = useDispatch()
-  const { currentPoint, points, loading } = useSelector(state => state.points)
+  const { currentPoint, points } = useSelector(state => state.points)
+
+//   const { currentPoint, points, loading } = useSelector(state => state.points)
   const { token } = useSelector(state => state.auth)
   const [modalVisible, setModalVisible] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
 
   useEffect(() => {
     loadPoints()
-  }, [token])
-
+  }, [token]) //эффект выполняется при первом монтировании компонента и всякий раз, когда меняется token
 
   const handleInvalidClick = (message) => {
     setModalMessage(message);
@@ -127,7 +125,7 @@ const MainPage = () => {
       <div className="main-container">
         <div className="header-main">
           <button onClick={handleLogout} className="back-link">←</button>
-          Кутузова Софья, P3210, Вариант 466441
+          Кутузова Софья, P3210, 466441
         </div>
 
         <div className="content-row">
@@ -163,7 +161,7 @@ const MainPage = () => {
                   <span className="spinner-value">{currentPoint.y.toFixed(1)}</span>
                   <button
                     onClick={() => handleYChange(Number((currentPoint.y + 0.1).toFixed(1)))}
-                    disabled={currentPoint.y >= 5}
+                    disabled={currentPoint.y >= 3}
                     className="spinner-btn"
                   >+</button>
                 </div>
@@ -186,10 +184,9 @@ const MainPage = () => {
 
               <button
                 onClick={handleCheckPoint}
-                disabled={loading}
                 className="submit-button"
               >
-                {loading ? 'Проверка' : 'Проверить попадание'}
+              {'Проверить попадание'}
               </button>
             </div>
           </div>

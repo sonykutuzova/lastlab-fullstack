@@ -15,6 +15,10 @@ const StartPage = () => {
   const [date, setDate] = useState('')
   const [activeDay, setActiveDay] = useState('')
 
+  const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+
+
+  //часы
   useEffect(() => {
     const updateDateTime = () => {
       const now = new Date()
@@ -25,7 +29,6 @@ const StartPage = () => {
         year: 'numeric'
       }))
 
-      const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
       setActiveDay(days[now.getDay()])
     }
 
@@ -34,15 +37,16 @@ const StartPage = () => {
     return () => clearInterval(interval)
   }, [])
 
+
+  //регистрируемся или логинимся
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setError('')
 
     try {
       const apiMethod = isLogin ? login : register
       const result = await apiMethod(username, password)
 
-      localStorage.setItem('jwt', result.token)
+      //token в Redux, token в localStorage в методе loginSuccess
       dispatch(loginSuccess({
         token: result.token
       }))
@@ -56,7 +60,7 @@ const StartPage = () => {
     <div className="start-container">
       <div className="main-container">
         <div className="header">
-          Кутузова Софья, P3210, Вариант 466441
+          Кутузова Софья, P3210, 466441
         </div>
       </div>
 
@@ -67,7 +71,7 @@ const StartPage = () => {
 
       <div className="container">
         <ul id="days">
-          {['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map(day => (
+          {days.map(day => (
             <li key={day} className={`${day} ${activeDay === day ? 'glow' : ''}`}>
               {day.slice(0, 1).toUpperCase() + day.slice(1, 3)}
             </li>
@@ -103,7 +107,7 @@ const StartPage = () => {
           onClick={() => setIsLogin(!isLogin)}
           className="switch-auth-button"
         >
-          {isLogin ? 'Нет аккаунта? Зарегистрироваться' : 'Есть аккаунт? Войти'}
+          {isLogin ? 'Зарегистрироваться' : 'Войти'}
         </button>
       </div>
     </div>
